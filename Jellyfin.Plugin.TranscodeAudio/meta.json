@@ -1,0 +1,18 @@
+{
+  "category": "General",
+  "changelog": "First release",
+  "description": "Sets the audio codec and bitrate of the transcodes Jellyfin makes.",
+  "guid": "1791412f-d3b7-4046-9699-29e8c90bb2ec",
+  "name": "TranscodeAudio",
+  "overview": "v0.1",
+  "owner": "local",
+  "targetAbi": "12.4.0.0",
+  "timestamp": "2026-12-05T00:00:00Z",
+  "version": "0.1.0.0",
+  "status": "Active",
+  "autoUpdate": true,
+  "imagePath": "",
+  "assemblies": [
+    "Jellyfin.Plugin.TranscodeAudio.dll"
+  ]
+}

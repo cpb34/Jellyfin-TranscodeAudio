@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>TranscodeAudio</title>
+</head>
+<body>
+    <div id="TranscodeAudioConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="TranscodeAudioConfigForm">
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="Codec">Audio codec</label>
+                        <select is="emby-select" id="Codec" name="Codec" class="emby-select-withcolor emby-select">
+                            <option value="">Off</option>
+                            <option value="eac3">E-AC-3 (Dolby Digital Plus)</option>
+                            <option value="ac3">AC-3 (Dolby Digital)</option>
+                            <option value="aac">AAC</option>
+                            <option value="mp3">MP3</option>
+                            <option value="flac">FLAC (lossless, bitrate ignored)</option>
+                        </select>
+                        <div class="fieldDescription">Audio of every transcode, for clients that can play this codec. Other clients and direct play are unchanged.</div>
+                    </div>
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="Bitrate">Audio bitrate</label>
+                        <select is="emby-select" id="Bitrate" name="Bitrate" class="emby-select-withcolor emby-select">
+                            <option value="640000">640 kbps</option>
+                            <option value="448000">448 kbps</option>
+                            <option value="384000">384 kbps</option>
+                            <option value="320000">320 kbps</option>
+                            <option value="256000">256 kbps</option>
+                            <option value="192000">192 kbps</option>
+                            <option value="128000">128 kbps</option>
+                        </select>
+                        <div class="fieldDescription">Jellyfin caps this at 128 kbps per channel and at 640 kbps from 5.1 up: 640 kbps gives stereo 256 kbps and 5.1 640 kbps.</div>
+                    </div>
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            var TranscodeAudioConfig = { pluginUniqueId: '1791412f-d3b7-4046-9699-29e8c90bb2ec' };
+
+            document.querySelector('#TranscodeAudioConfigPage').addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(TranscodeAudioConfig.pluginUniqueId).then(function (config) {
+                    document.querySelector('#Codec').value = config.Codec || '';
+                    document.querySelector('#Bitrate').value = String(config.Bitrate || 640000);
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            document.querySelector('#TranscodeAudioConfigForm').addEventListener('submit', function (e) {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(TranscodeAudioConfig.pluginUniqueId).then(function (config) {
+                    config.Codec = document.querySelector('#Codec').value;
+                    config.Bitrate = parseInt(document.querySelector('#Bitrate').value, 10);
+                    ApiClient.updatePluginConfiguration(TranscodeAudioConfig.pluginUniqueId, config).then(function (result) {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+                    });
+                });
+                e.preventDefault();
+                return false;
+            });
+        </script>
+    </div>
+</body>
+</html>
