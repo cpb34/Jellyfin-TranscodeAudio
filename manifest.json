@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "guid": "1791412f-d3b7-4046-9699-29e8c90bb2ec",
+    "name": "TranscodeAudio",
+    "description": "Sets the audio codec and bitrate of the transcodes Jellyfin makes.",
+    "overview": "v0.1",
+    "owner": "local",
+    "category": "General",
+    "versions": [
+      {
+        "version": "0.1.0.0",
+        "changelog": "Thanks Claude",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/cpb34/Jellyfin-TranscodeAudio/releases/download/v0.1/transcodeaudio_0.1.0.0.zip",
+        "checksum": "332c2981d7e373a8a86dfad05433cbe9",
+        "timestamp": "2026-12-05T08:28:10Z"
+      }
+    ]
+  }
+]
